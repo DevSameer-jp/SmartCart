@@ -1,0 +1,10 @@
+backend/venv
+frontend/node_modules
+backend/__pycache__
+backend/services/__pycache__
+backend/routers/__pycache__
+backend/.env
+backend/service-account.json
+*.json.bak
+backend\service-account.json
+backend/.env
