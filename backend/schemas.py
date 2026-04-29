@@ -97,6 +97,12 @@ class OfferOut(BaseModel):
 class RecommendRequest(BaseModel):
     query: str
     user_id: int = 1
+    # --- Scenario additions ---
+    user_lat: Optional[float] = None          # GPS latitude from browser
+    user_lng: Optional[float] = None          # GPS longitude from browser
+    user_area: Optional[str] = None           # manual fallback e.g. "Olaya, Riyadh"
+    estimated_spend: Optional[float] = None   # user's expected spend in SAR
+    max_distance_km: Optional[float] = None   # e.g. 5.0 for "within 5 km"
 
 
 class RecommendResponse(BaseModel):
@@ -111,6 +117,18 @@ class RecommendResponse(BaseModel):
     card_color: Optional[str] = None
     score: float
     explanation: Optional[str] = None
+    # --- Scenario additions ---
+    distance_km: Optional[float] = None
+    is_open: Optional[bool] = None
+    estimated_saving_pkr: Optional[float] = None   # kept as _pkr for field name compat
+    is_fallback: bool = False
+    fallback_note: Optional[str] = None
+    backup_store_name: Optional[str] = None
+    backup_store_logo: Optional[str] = None
+    backup_store_distance_km: Optional[float] = None
+    backup_card_name: Optional[str] = None
+    backup_card_color: Optional[str] = None
+    backup_offer_description: Optional[str] = None
 
 
 # ─── User Card ────────────────────────────────────────────────────────────────

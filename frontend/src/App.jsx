@@ -75,7 +75,7 @@ export default function App() {
             </div>
           )}
 
-          <ResultsList results={results} />
+          <ResultsList results={results} onSearch={handleSearch} />
         </div>
 
         <CardWallet />

@@ -12,6 +12,14 @@ class Store(Base):
     location = Column(String)
     logo_emoji = Column(String)
 
+    # --- Scenario additions ---
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    opening_hour = Column(Integer, nullable=True)    # 24h e.g. 9 = 9:00 AM
+    closing_hour = Column(Integer, nullable=True)    # 24h e.g. 23 = 11:00 PM
+    open_days = Column(String, nullable=True)        # comma-separated e.g. "0,1,2,3,4,5,6"
+    sub_category = Column(String, nullable=True)     # e.g. "dental,dermatology,salon"
+
     offers = relationship("Offer", back_populates="store", cascade="all, delete-orphan")
 
 
@@ -40,6 +48,12 @@ class Offer(Base):
     min_spend = Column(Float, default=0)
     description = Column(String)
     valid_until = Column(String)
+
+    # --- Scenario additions ---
+    excluded_items = Column(String, nullable=True)   # e.g. "buffet,set_menu"
+    valid_days = Column(String, nullable=True)       # e.g. "5,6" = Friday + Saturday only
+    valid_time_start = Column(Integer, nullable=True)  # hour e.g. 18
+    valid_time_end = Column(Integer, nullable=True)    # hour e.g. 23
 
     store = relationship("Store", back_populates="offers")
     card = relationship("Card", back_populates="offers")

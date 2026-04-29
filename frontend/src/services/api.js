@@ -4,8 +4,25 @@ const api = axios.create({ baseURL: 'http://localhost:8000/api' });
 
 // ─── Recommendations ─────────────────────────────────────────────────────────
 
-export const getRecommendations = (query, userId = 1) =>
-  api.post('/recommend', { query, user_id: userId }).then(r => r.data);
+export const getRecommendations = async (query, estimatedSpend = null, userId = 1) => {
+    let user_lat = null, user_lng = null;
+
+    try {
+        const pos = await new Promise((res, rej) =>
+            navigator.geolocation.getCurrentPosition(res, rej, { timeout: 4000 })
+        );
+        user_lat = pos.coords.latitude;
+        user_lng = pos.coords.longitude;
+    } catch {
+        // GPS unavailable — backend skips distance sorting
+    }
+
+    return api.post('/recommend', {
+        query, user_id: userId,
+        user_lat, user_lng,
+        estimated_spend: estimatedSpend
+    }).then(r => r.data);
+};
 
 // ─── Cards ───────────────────────────────────────────────────────────────────
 

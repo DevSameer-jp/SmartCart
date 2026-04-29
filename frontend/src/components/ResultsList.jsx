@@ -1,6 +1,6 @@
 import StoreCard from './StoreCard';
 
-export default function ResultsList({ results }) {
+export default function ResultsList({ results, onSearch }) {
   if (results.length === 0) return null;
 
   return (
@@ -12,7 +12,7 @@ export default function ResultsList({ results }) {
       </h2>
       <div className="results-grid">
         {results.map((r, i) => (
-          <StoreCard key={i} result={r} isTop={i === 0} index={i} />
+          <StoreCard key={i} result={r} isTop={i === 0} index={i} onSearch={onSearch} />
         ))}
       </div>
     </section>
